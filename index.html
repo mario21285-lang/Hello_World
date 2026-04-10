@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hello World | Premium Design</title>
+    <meta name="description" content="최신 프론트엔드 기술로 구현된 프리미엄 Hello World 페이지">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=Outfit:wght@300;600;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #050505;
+            --accent-primary: #7000ff;
+            --accent-secondary: #00d4ff;
+            --text-main: #ffffff;
+            --text-dim: rgba(255, 255, 255, 0.6);
+            --glass-bg: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            overflow: hidden;
+            height: 100vh;
+            width: 100vw;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Animated Mesh Background */
+        .bg-wrapper {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: radial-gradient(circle at 50% 50%, #1a1a1a 0%, #050505 100%);
+        }
+
+        .gradient-sphere {
+            position: absolute;
+            filter: blur(80px);
+            opacity: 0.4;
+            border-radius: 50%;
+            z-index: -1;
+            animation: move 20s infinite alternate ease-in-out;
+        }
+
+        .sphere-1 {
+            width: 600px;
+            height: 600px;
+            background: var(--accent-primary);
+            top: -100px;
+            left: -100px;
+            animation-duration: 25s;
+        }
+
+        .sphere-2 {
+            width: 500px;
+            height: 500px;
+            background: var(--accent-secondary);
+            bottom: -100px;
+            right: -100px;
+            animation-duration: 30s;
+            animation-delay: -5s;
+        }
+
+        .sphere-3 {
+            width: 400px;
+            height: 400px;
+            background: #ff00c8;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation-duration: 35s;
+            animation-delay: -10s;
+        }
+
+        @keyframes move {
+            0% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(10vw, 20vh) scale(1.2); }
+            66% { transform: translate(-10vw, 5vh) scale(0.8); }
+            100% { transform: translate(5vw, -15vh) scale(1.1); }
+        }
+
+        /* Glass Container */
+        .container {
+            position: relative;
+            padding: 4rem;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 40px;
+            text-align: center;
+            max-width: 800px;
+            width: 90%;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .container:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 30px 60px -12px rgba(112, 0, 255, 0.2);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: clamp(3rem, 10vw, 6rem);
+            font-weight: 900;
+            letter-spacing: -0.05em;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #fff 0%, #a5a5a5 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1;
+        }
+
+        .highlight {
+            background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        p {
+            font-size: 1.25rem;
+            color: var(--text-dim);
+            margin-bottom: 2.5rem;
+            font-weight: 300;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            padding: 1rem 2.5rem;
+            background: #ffffff;
+            color: #000000;
+            text-decoration: none;
+            border-radius: 100px;
+            font-weight: 700;
+            font-size: 1rem;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(255, 255, 255, 0.1);
+        }
+
+        .cta-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 30px rgba(255, 255, 255, 0.2);
+            background: var(--accent-secondary);
+            color: #fff;
+        }
+
+        /* Micro-interactions */
+        .mouse-glow {
+            position: fixed;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(112, 0, 255, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+            transform: translate(-50%, -50%);
+            transition: width 0.3s, height 0.3s;
+        }
+
+        /* Floating elements */
+        .floater {
+            position: absolute;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 50%;
+            backdrop-filter: blur(10px);
+            z-index: -1;
+            animation: float 6s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 640px) {
+            .container {
+                padding: 2.5rem 1.5rem;
+            }
+            p {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-wrapper">
+        <div class="gradient-sphere sphere-1"></div>
+        <div class="gradient-sphere sphere-2"></div>
+        <div class="gradient-sphere sphere-3"></div>
+    </div>
+
+    <div class="mouse-glow" id="mouseGlow"></div>
+
+    <main class="container" id="mainCard">
+        <h1>HELLO <span class="highlight">WORLD</span></h1>
+        <p>현대적인 디자인과 최첨단 프론트엔드 기술의 만남. 여러분의 아이디어를 현실로 만듭니다.</p>
+        <button class="cta-button" onclick="celebrate()">경험 시작하기</button>
+    </main>
+
+    <!-- UI Decor -->
+    <div class="floater" style="width: 80px; height: 80px; top: 15%; left: 10%;"></div>
+    <div class="floater" style="width: 40px; height: 40px; bottom: 20%; right: 15%; animation-delay: -2s;"></div>
+    <div class="floater" style="width: 60px; height: 60px; top: 70%; left: 20%; animation-delay: -4s;"></div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <script>
+        // Mouse movement effect
+        const glow = document.getElementById('mouseGlow');
+        const card = document.getElementById('mainCard');
+
+        window.addEventListener('mousemove', (e) => {
+            gsap.to(glow, {
+                duration: 0.8,
+                left: e.clientX,
+                top: e.clientY,
+                ease: "power2.out"
+            });
+
+            // Subtle card tilt
+            const xAxis = (window.innerWidth / 2 - e.clientX) / 50;
+            const yAxis = (window.innerHeight / 2 - e.clientY) / 50;
+            gsap.to(card, {
+                duration: 0.5,
+                rotationY: xAxis,
+                rotationX: -yAxis,
+                ease: "power1.out"
+            });
+        });
+
+        // Entry Animation
+        gsap.from(".container", {
+            duration: 1.5,
+            y: 100,
+            opacity: 0,
+            ease: "expo.out",
+            delay: 0.5
+        });
+
+        gsap.from("h1", {
+            duration: 1.2,
+            y: 30,
+            opacity: 0,
+            ease: "back.out(1.7)",
+            delay: 1
+        });
+
+        gsap.from("p", {
+            duration: 1,
+            opacity: 0,
+            delay: 1.3
+        });
+
+        gsap.from(".cta-button", {
+            duration: 0.8,
+            scale: 0.5,
+            opacity: 0,
+            ease: "back.out(2)",
+            delay: 1.6
+        });
+
+        // Interactive function
+        function celebrate() {
+            confetti({
+                particleCount: 150,
+                spread: 70,
+                origin: { y: 0.6 },
+                colors: ['#7000ff', '#00d4ff', '#ffffff']
+            });
+
+            const btn = document.querySelector('.cta-button');
+            gsap.to(btn, {
+                duration: 0.1,
+                scale: 0.9,
+                repeat: 1,
+                yoyo: true
+            });
+        }
+    </script>
+</body>
+</html>
